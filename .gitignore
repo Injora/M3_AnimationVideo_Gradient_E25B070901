@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+renders/
+audio/
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+.DS_Store

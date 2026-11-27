@@ -1,0 +1,187 @@
+{
+  "voice": "en-US-AndrewMultilingualNeural",
+  "speaking_rate_wps": 2.6,
+  "min_pause_s": 0.4,
+  "scenes": [
+    {
+      "key": "s1",
+      "class": "Scene1Hook",
+      "title": "Hook / Context",
+      "segments": [
+        {
+          "id": "title_card",
+          "seconds": 7.25,
+          "text": "The gradient vector: how calculus finds the steepest path up any smooth surface.",
+          "audio_seconds": 5.593
+        },
+        {
+          "id": "foggy_hill",
+          "seconds": 11.75,
+          "text": "Imagine standing in thick fog on the side of a smooth mountain, whose height above each map coordinate x, y is given by a function f of x, y.",
+          "audio_seconds": 10.381
+        },
+        {
+          "id": "compass_puzzle",
+          "seconds": 11.0,
+          "text": "You want to climb higher as fast as possible. You could step east, north, or in any direction around a full three-hundred-sixty-degree compass.",
+          "audio_seconds": 9.684
+        },
+        {
+          "id": "bridge",
+          "seconds": 10.0,
+          "text": "Instead of testing infinitely many directions one by one, multivariable calculus gives us a single vector that points straight uphill.",
+          "audio_seconds": 8.698
+        }
+      ]
+    },
+    {
+      "key": "s2",
+      "class": "Scene2Concept",
+      "title": "Concept Introduction",
+      "segments": [
+        {
+          "id": "function_setup",
+          "seconds": 10.5,
+          "text": "Let us make this precise. A scalar function f of x, y takes a point x, y in the plane and outputs a single height z.",
+          "audio_seconds": 8.789
+        },
+        {
+          "id": "partial_x",
+          "seconds": 11.25,
+          "text": "At a point x-naught, y-naught, slice the surface along constant y. The slope of that curve is the partial derivative of f with respect to x.",
+          "audio_seconds": 9.991
+        },
+        {
+          "id": "partial_y",
+          "seconds": 8.25,
+          "text": "Now slice along constant x. The slope in the north direction is the partial derivative of f with respect to y.",
+          "audio_seconds": 6.993
+        },
+        {
+          "id": "gradient_def",
+          "seconds": 15.0,
+          "text": "Pack those two slopes into a two-dimensional vector, and you get the gradient of f. By the end of this video, you will see why this simple pair of slopes points in the direction of steepest increase.",
+          "audio_seconds": 13.622
+        }
+      ]
+    },
+    {
+      "key": "s3",
+      "class": "Scene3Intuition",
+      "title": "Visual Intuition",
+      "segments": [
+        {
+          "id": "local_linearity",
+          "seconds": 13.0,
+          "text": "To see why, zoom closely into our point on the surface. Just as a smooth curve looks straight up close, a smooth surface flattens into its tangent plane.",
+          "audio_seconds": 11.429
+        },
+        {
+          "id": "step_expansion",
+          "seconds": 15.0,
+          "text": "Take a tiny step h along any unit direction u with components u-x and u-y. Because the tangent plane is flat, the height change equals partial x times h u-x, plus partial y times h u-y.",
+          "audio_seconds": 13.827
+        },
+        {
+          "id": "dot_product",
+          "seconds": 9.75,
+          "text": "Divide by h, and we get the directional derivative: the slope in direction u is simply the dot product of the gradient vector with u.",
+          "audio_seconds": 8.562
+        },
+        {
+          "id": "cosine_geometry",
+          "seconds": 11.0,
+          "text": "Geometrically, that dot product equals the length of the gradient, times the length of u, which is one, times cosine of the angle theta between them.",
+          "audio_seconds": 9.611
+        },
+        {
+          "id": "maximize_cos",
+          "seconds": 15.5,
+          "text": "Cosine theta hits its maximum value of one precisely when theta is zero, when u points along the gradient. At ninety degrees it drops to zero, and opposite it reaches minus one.",
+          "audio_seconds": 14.226
+        }
+      ]
+    },
+    {
+      "key": "s4",
+      "class": "Scene4WorkedExample",
+      "title": "Worked Example",
+      "segments": [
+        {
+          "id": "example_setup",
+          "seconds": 11.25,
+          "text": "Let us test this on a concrete surface: f of x, y equals x squared plus two y squared, evaluated at the point three, two.",
+          "audio_seconds": 9.601
+        },
+        {
+          "id": "compute_partials",
+          "seconds": 16.5,
+          "text": "First, compute both partial derivatives. Differentiating with respect to x gives two x, which at three, two equals six. Differentiating with respect to y gives four y, which equals eight.",
+          "audio_seconds": 15.323
+        },
+        {
+          "id": "assemble_norm",
+          "seconds": 18.0,
+          "text": "So the gradient vector at three, two is six, eight. Its magnitude is the square root of six squared plus eight squared, which is ten. Dividing by ten gives the steepest unit direction: zero point six, zero point eight.",
+          "audio_seconds": 16.708
+        },
+        {
+          "id": "compare_dirs",
+          "seconds": 15.75,
+          "text": "Check other unit directions with the dot product. Due east gives six. Zero point eight, zero point six gives nine point six. Only zero point six, zero point eight achieves the full slope of ten.",
+          "audio_seconds": 14.536
+        },
+        {
+          "id": "perp_zero",
+          "seconds": 12.5,
+          "text": "And along zero point eight, minus zero point six, which is perpendicular to the gradient, the dot product is four point eight minus four point eight, equals zero.",
+          "audio_seconds": 11.223
+        }
+      ]
+    },
+    {
+      "key": "s5",
+      "class": "Scene5Interpretation",
+      "title": "Interpretation",
+      "segments": [
+        {
+          "id": "contour_orthog",
+          "seconds": 18.25,
+          "text": "Look at what that zero means on the contour map. Through three, two runs the ellipse x squared plus two y squared equals seventeen. Moving tangent to this level curve changes height by zero, so the gradient must stand perpendicular to it.",
+          "audio_seconds": 16.739
+        },
+        {
+          "id": "vector_field",
+          "seconds": 15.0,
+          "text": "Drawing the gradient vector two x, four y across the entire plane reveals a field of arrows cutting every contour at ninety degrees, growing longest where contour lines pack closest together.",
+          "audio_seconds": 13.672
+        },
+        {
+          "id": "ascent_descent",
+          "seconds": 15.5,
+          "text": "A tiny step of zero point one along the gradient raises f by about ten times zero point one, or one unit. Follow the gradient forward to climb fastest, or follow minus the gradient for gradient descent.",
+          "audio_seconds": 14.105
+        }
+      ]
+    },
+    {
+      "key": "s6",
+      "class": "Scene6Summary",
+      "title": "Summary & Credits",
+      "segments": [
+        {
+          "id": "takeaways",
+          "seconds": 23.25,
+          "text": "To recap three core ideas. First, the gradient bundles both partial derivatives into one vector. Second, because directional slope is gradient dot u, the steepest climb follows the gradient with rate equal to its length. Third, the gradient is always perpendicular to level curves.",
+          "audio_seconds": 21.617
+        },
+        {
+          "id": "closing",
+          "seconds": 13.7,
+          "text": "So even in thick fog, partial slopes along just two axes tell you the exact compass heading for the steepest climb. Thank you for watching.",
+          "audio_seconds": 8.703
+        }
+      ]
+    }
+  ]
+}

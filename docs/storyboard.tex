@@ -1,0 +1,105 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.72in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{hyperref}
+
+\definecolor{NavyHead}{HTML}{102542}
+\definecolor{SlateSub}{HTML}{2B3A4E}
+\definecolor{RowTint}{HTML}{F4F7FA}
+\definecolor{AccentBlue}{HTML}{1C758A}
+\definecolor{AccentGold}{HTML}{B8860B}
+
+\hypersetup{colorlinks=true, linkcolor=AccentBlue, urlcolor=AccentBlue}
+
+\begin{document}
+
+\begin{center}
+{\LARGE \bfseries \color{NavyHead} 6-Scene Storyboard: The Gradient Vector}\\[4pt]
+{\large \color{SlateSub} Why $\nabla f$ Points in the Direction of Steepest Increase}\\[8pt]
+\rule{\textwidth}{1.2pt}\\[6pt]
+\begin{tabular}{@{}ll@{\hspace{1.0em}}ll@{}}
+\textbf{Student:} & Injora & \textbf{Course:} & Linear Algebra and Calculus (M3) \\
+\textbf{Student ID:} & \texttt{E25B070901} & \textbf{Topic:} & Gradient (Multivariable Calculus) \\
+\textbf{Visual Style:} & 3Blue1Brown (Manim CE) & \textbf{Target Length:} & $\approx 5\text{ min}$ ($1920\times1080$, 30 fps) \\
+\end{tabular}
+\end{center}
+
+\vspace{4pt}
+\noindent\fcolorbox{AccentBlue}{RowTint}{%
+\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{One-Sentence Learning Objective:} By the end of this video, the viewer will be able to understand what the gradient vector $\nabla f$ is, compute its components from partial derivatives, and explain geometrically via the directional derivative and dot product why it points in the direction of steepest increase and perpendicular to level curves.
+}}
+
+\vspace{10pt}
+
+\subsection*{Consistent 3Blue1Brown Colour Language}
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Element} & \textbf{Colour} & \textbf{Hex} & \textbf{Mathematical Meaning} \\
+\midrule
+Surface \& Contours & Blue & \texttt{\#29ABCA / \#58C4DD} & Scalar field $z = f(x, y)$ and level curves $f(x, y) = c$ \\
+$x$-Partial Slice & Teal & \texttt{\#5CD0B3} & $\partial f/\partial x$ (slope holding $y$ fixed) \\
+$y$-Partial Slice & Green & \texttt{\#83C167} & $\partial f/\partial y$ (slope holding $x$ fixed) \\
+Gradient Vector & Yellow & \texttt{\#F9E04C} & Base point $P$, gradient $\nabla f$, steepest ascent \\
+Unit Direction & Orange & \texttt{\#FF862F} & Unit direction $\mathbf{u}$ and optimal $\mathbf{u}^*$ \\
+Angle \& Descent & Purple / Red & \texttt{\#B189C6 / \#FC6255} & Angle $\theta$ between $\nabla f$ and $\mathbf{u}$; descent $-\nabla f$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{8pt}
+\subsection*{6-Scene Storyboard Plan}
+
+\renewcommand{\arraystretch}{1.35}
+\begin{center}
+\small
+\begin{tabular}{@{}p{2.3cm}p{2.6cm}p{10.8cm}@{}}
+\toprule
+\rowcolor{NavyHead}
+\color{white}\textbf{Scene} & \color{white}\textbf{Purpose} & \color{white}\textbf{Visual, Narration \& Math Plan} \\
+\midrule
+\textbf{1. Hook / Context} \newline (0:00--0:40) &
+Spark curiosity and motivate the topic. &
+\textbf{Visual:} Opening Frame (Title, Concept, Student Name \& ID) over subtle animated vector field. Transitions to 3D smooth mountain $z = f(x,y)$ with hiker at $P(x_0,y_0)$. A $360^\circ$ compass circle spins orange unit vectors $\mathbf{u}$ while tangent arrow pitches up/down, locking onto yellow $\nabla f$. \newline
+\textbf{Narration:} Standing in thick fog on a mountain, how do you pick the steepest uphill heading out of infinitely many compass directions? \\
+\midrule
+\rowcolor{RowTint}
+\textbf{2. Concept Introduction} \newline (0:40--1:25) &
+Define the concept, notation, and learning goal. &
+\textbf{Visual:} Define $f:\mathbb{R}^2 \to \mathbb{R}$. Vertical teal plane $y=y_0$ slices surface to reveal $\frac{\partial f}{\partial x}$; green plane $x=x_0$ slices to reveal $\frac{\partial f}{\partial y}$. Components assemble in the $xy$-plane to form $\nabla f(x, y) = \begin{bmatrix}\partial f/\partial x \\ \partial f/\partial y\end{bmatrix}$. \newline
+\textbf{Narration:} Formalizes partial slopes along $x$ and $y$, defines $\nabla f$, and states the central question of why this vector points steepest uphill. \\
+\midrule
+\textbf{3. Visual Intuition} \newline (1:25--2:30) &
+Build geometric understanding before heavy algebra. &
+\textbf{Visual:} Camera zooms closely into $P$, revealing the flat translucent tangent plane (local linearity). Tiny step $h\mathbf{u}$ splits into $h u_x$ and $h u_y$ with vertical rise $\Delta z$. Smoothly cuts to 2D diagram of $\nabla f$, rotating unit vector $\mathbf{u}$ on a unit circle, projection, and angle $\theta$. Live readout sweeps $\theta = 0^\circ$ ($\cos\theta = +1$), $90^\circ$ ($0$), $180^\circ$ ($-1$). \newline
+\textbf{Narration:} Derives $D_{\mathbf{u}} f = \nabla f \cdot \mathbf{u} = \|\nabla f\|\cos\theta$ from the tangent plane and shows visually why $\theta = 0$ maximizes ascent. \\
+\midrule
+\rowcolor{RowTint}
+\textbf{4. Worked Example} \newline (2:30--3:44) &
+Demonstrate step-by-step why and how the math works. &
+\textbf{Visual:} Split-screen 2D grid + derivations for $f(x, y) = x^2 + 2y^2$ at $P(3, 2)$: $f(3,2)=17$; $f_x = 2x \Rightarrow 6$; $f_y = 4y \Rightarrow 8$; $\nabla f(3,2) = \langle 6, 8\rangle$; $\|\nabla f\| = \sqrt{6^2+8^2} = 10$; $\mathbf{u}^* = (0.6, 0.8)$. Compares dot products: $\mathbf{u}_1=(1,0)\Rightarrow 6.0$, $\mathbf{u}_2=(0.8,0.6)\Rightarrow 9.6$, $\mathbf{u}^*=(0.6,0.8)\Rightarrow 10.0$, and $\mathbf{u}_\perp=(0.8,-0.6)\Rightarrow 0$ with $90^\circ$ angle marker. \newline
+\textbf{Narration:} Walks through every intermediate derivative, norm, and dot product calculation clearly. \\
+\midrule
+\textbf{5. Interpretation} \newline (3:44--4:30) &
+Connect algebra back to visual meaning. &
+\textbf{Visual:} Full contour plot of ellipses $x^2 + 2y^2 = c$ ($c=5,10,17,26,36$). Highlights that $\nabla f(3,2)$ is perpendicular to ellipse $c=17$ (not radial to origin!). Overlays full colour-coded gradient vector field $\nabla f(x,y) = (2x,4y)$. Animates linear step ($\Delta s = 0.1 \Rightarrow \Delta f \approx 1.0$) and particle trails following $+\nabla f$ (ascent) and $-\nabla f$ (descent). \newline
+\textbf{Narration:} Explains contour orthogonality, field magnitude vs.\ contour spacing, and steepest ascent/descent paths. \\
+\midrule
+\rowcolor{RowTint}
+\textbf{6. Summary \& Credits} \newline (4:30--5:05) &
+Reinforce takeaways and cite sources / AI disclosure. &
+\textbf{Visual:} Three colour-coded takeaway cards: (1) $\nabla f = \langle f_x, f_y \rangle$; (2) $D_{\mathbf{u}} f = \|\nabla f\|\cos\theta$ peaks at $\theta=0$; (3) $\nabla f \perp$ level curves. Closing Frame answers the foggy mountain puzzle and displays student details, OpenStax/3b1b references, software tools, music credit, and AI disclosure. \newline
+\textbf{Narration:} Summarizes the three takeaways, closes the opening puzzle, and concludes cleanly. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}
